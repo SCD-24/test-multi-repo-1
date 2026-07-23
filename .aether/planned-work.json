@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "components": {
+    "analytics-api": {
+      "plans": [
+        {
+          "planId": "p-1a8a1b46",
+          "name": "analytics-api-build-out",
+          "feature": "analytics-api-implementation",
+          "tasks": [
+            {
+              "id": "t-1",
+              "title": "Scaffold TS/Node project & config loader",
+              "description": "package.json, tsconfig, Vitest config, Express skeleton, env config for GENERATOR_URL/RING_WINDOW_MS/ANOMALY_K/PORT",
+              "complexity": "low",
+              "status": "pending"
+            },
+            {
+              "id": "t-2",
+              "title": "Ring Buffer store",
+              "description": "In-memory 60-min ring buffer of Readings with eviction; unit tests",
+              "complexity": "medium",
+              "status": "pending"
+            },
+            {
+              "id": "t-3",
+              "title": "Generator ingestion SSE client",
+              "description": "Subscribe to generator /stream, reconnect/backoff, feed ring buffer, track connection-down state",
+              "complexity": "medium",
+              "status": "pending"
+            },
+            {
+              "id": "t-4",
+              "title": "Device Health module",
+              "description": "Derive online/stale/offline per device from last-seen age",
+              "complexity": "medium",
+              "status": "pending"
+            },
+            {
+              "id": "t-5",
+              "title": "Bucket aggregation engine",
+              "description": "10s/1m/5m buckets: avg/min/max/p95/count by metric, optional device/site",
+              "complexity": "high",
+              "status": "pending"
+            },
+            {
+              "id": "t-6",
+              "title": "Anomaly detector",
+              "description": "Rolling per-device+metric mean/stddev, flag |z|>=k (default 3), recent anomalies list",
+              "complexity": "high",
+              "status": "pending"
+            },
+            {
+              "id": "t-7",
+              "title": "Stale-flag plumbing",
+              "description": "Central down-state; attach stale to every response; never drop responses when generator down",
+              "complexity": "medium",
+              "status": "pending"
+            },
+            {
+              "id": "t-8",
+              "title": "REST endpoints",
+              "description": "/api/kpis, /api/timeseries, /api/devices, /api/anomalies, /healthz",
+              "complexity": "medium",
+              "status": "pending"
+            },
+            {
+              "id": "t-9",
+              "title": "SSE stream endpoint",
+              "description": "/api/stream pushes KPI/health/anomaly updates to dashboard subscribers",
+              "complexity": "medium",
+              "status": "pending"
+            },
+            {
+              "id": "t-10",
+              "title": "Test suite & coverage",
+              "description": "Unit + integration tests, mock the generator SSE dependency, target >=80% coverage",
+              "complexity": "high",
+              "status": "pending"
+            },
+            {
+              "id": "t-11",
+              "title": "Verify build & tests",
+              "description": "Run vitest/tsc, fix failures, confirm green output",
+              "complexity": "low",
+              "status": "pending"
+            }
+          ],
+          "status": "building",
+          "attention": null,
+          "forestId": "6271c6f0-ed42-498f-9247-daa8f504645f",
+          "provisional": {
+            "name": "Analytics API",
+            "type": "backend",
+            "repoId": "65038b71-c8c5-4ef3-85ce-790e99d6fcf8"
+          },
+          "createdAt": "2026-07-23T16:27:17.207Z"
+        }
+      ],
+      "status": "building",
+      "tasks": [
+        {
+          "id": "t-1",
+          "title": "Scaffold TS/Node project & config loader",
+          "description": "package.json, tsconfig, Vitest config, Express skeleton, env config for GENERATOR_URL/RING_WINDOW_MS/ANOMALY_K/PORT",
+          "complexity": "low",
+          "status": "pending"
+        },
+        {
+          "id": "t-2",
+          "title": "Ring Buffer store",
+          "description": "In-memory 60-min ring buffer of Readings with eviction; unit tests",
+          "complexity": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "t-3",
+          "title": "Generator ingestion SSE client",
+          "description": "Subscribe to generator /stream, reconnect/backoff, feed ring buffer, track connection-down state",
+          "complexity": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "t-4",
+          "title": "Device Health module",
+          "description": "Derive online/stale/offline per device from last-seen age",
+          "complexity": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "t-5",
+          "title": "Bucket aggregation engine",
+          "description": "10s/1m/5m buckets: avg/min/max/p95/count by metric, optional device/site",
+          "complexity": "high",
+          "status": "pending"
+        },
+        {
+          "id": "t-6",
+          "title": "Anomaly detector",
+          "description": "Rolling per-device+metric mean/stddev, flag |z|>=k (default 3), recent anomalies list",
+          "complexity": "high",
+          "status": "pending"
+        },
+        {
+          "id": "t-7",
+          "title": "Stale-flag plumbing",
+          "description": "Central down-state; attach stale to every response; never drop responses when generator down",
+          "complexity": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "t-8",
+          "title": "REST endpoints",
+          "description": "/api/kpis, /api/timeseries, /api/devices, /api/anomalies, /healthz",
+          "complexity": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "t-9",
+          "title": "SSE stream endpoint",
+          "description": "/api/stream pushes KPI/health/anomaly updates to dashboard subscribers",
+          "complexity": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "t-10",
+          "title": "Test suite & coverage",
+          "description": "Unit + integration tests, mock the generator SSE dependency, target >=80% coverage",
+          "complexity": "high",
+          "status": "pending"
+        },
+        {
+          "id": "t-11",
+          "title": "Verify build & tests",
+          "description": "Run vitest/tsc, fix failures, confirm green output",
+          "complexity": "low",
+          "status": "pending"
+        }
+      ],
+      "forestId": "6271c6f0-ed42-498f-9247-daa8f504645f",
+      "attention": null,
+      "updatedAt": "2026-07-23T16:27:17.207Z"
+    }
+  }
+}
