@@ -94,7 +94,8 @@
             "type": "backend",
             "repoId": "65038b71-c8c5-4ef3-85ce-790e99d6fcf8"
           },
-          "createdAt": "2026-07-23T16:27:17.207Z"
+          "createdAt": "2026-07-23T16:27:17.207Z",
+          "setId": "9c963675-d775-42bf-8d70-6cefc9e189e8"
         }
       ],
       "status": "building",
