@@ -1,20 +1,59 @@
-## Execute: Analytics API build-out (`analytics-api`, member `new-test2`)
+## Build out the Telemetry Generator (`telemetry-generator`, member `new-test1`)
 
-The component is already declared on `new-test2`'s canvas; I am rooted at `new-test1`, so the validator cannot see it from here — it is re-declared with `type: backend` and `member: new-test2` purely so this plan routes to the right repo, not as an architecture change.
+The component is already declared on this member's canvas — **no architecture change is needed**. `new-test1` is greenfield (docs only, no `package.json`, no `src/`), so this plan scaffolds the repo and implements the component to its declared spec.
 
-I have the plan and the contracts but no mutating tools this turn. Approving this grants `write_source_file` / `edit_source_file` / `run_command` so I can execute the 11 staged tasks in `new-test2`.
+### Contract (from the canvas + glossary, unchanged)
+- **Routes:** `GET /stream` (SSE), `GET /healthz`.
+- **Reading:** `{ id, deviceId, siteId, metric, value, unit, ts }`; metric ∈ `temperature` (C) | `humidity` (%) | `power_draw` (W).
+- **Fleet:** fixed 12 Devices across `site-north` / `site-central` / `site-south` (4 each).
+- **Event:** emits `reading`.
+- **Config:** `EMIT_INTERVAL_MS` (1000), `ANOMALY_RATE` (0.02), `DROPOUT_RATE` (0.01), `PORT` (4001).
+- **Tech:** Node.js, TypeScript, Express (HTTP + SSE), Vitest.
 
-**Contracts confirmed from `new-test2` docs (no architecture change needed):**
-- Routes: `GET /api/kpis`, `/api/timeseries`, `/api/devices`, `/api/anomalies`, `/api/stream` (SSE), `/healthz`.
-- Data model: Bucket `{windowStart, metric, avg, min, max, p95, count}`, Device Health `{deviceId, status, lastSeenTs}`, Anomaly `{reading, zScore, detectedTs}`.
-- Inbound: consumes the Telemetry Generator's `/stream` SSE of `Reading {id, deviceId, siteId, metric, value, unit, ts}`.
-- Domain rules: Ring Buffer = last 60 min, no persistence; buckets 10s/1m/5m; health online<5s / stale<30s / offline; anomaly |z| >= ANOMALY_K (default 3); `stale:true` on every response when the generator is down, never dropping responses.
-- Config: `GENERATOR_URL`, `RING_WINDOW_MS` (3600000), `ANOMALY_K` (3), `PORT`.
+### Decisions from your answers
+- **1 Reading per tick** — each tick picks one random *live* device and one random metric.
+- **Live-only stream** — no backfill on connect; the Analytics API owns the 60-minute Ring Buffer.
+- **Unseeded `Math.random`** — tests assert ranges and statistical properties (over many ticks), never exact values.
 
-**Global rules honored:** functions <=25 lines, nesting <=3, camelCase/PascalCase, docstrings explaining *why*, Vitest, >=80% coverage, integration tests for every route, all outbound network mocked.
+### Design
+Small, independently testable units; randomness isolated behind an injectable `rng: () => number` so tests can drive edge cases deterministically without a global seed.
 
-**Execution order:** the 11 tasks exactly as staged — scaffold → ring buffer → ingestion client → device health → buckets → anomalies → stale plumbing → REST → SSE → tests/coverage → verify. Each task is marked in-progress when picked up and done only after its tests pass.
+| Module | Responsibility |
+|---|---|
+| `src/config.ts` | Parse/validate env, apply defaults, fail fast on bad values |
+| `src/domain/reading.ts` | `Reading` type, metric units, id generation |
+| `src/domain/fleet.ts` | The fixed 12-device / 3-site fleet |
+| `src/domain/metricProfiles.ts` | Per-metric baseline range + noise band |
+| `src/generator/valueSynthesizer.ts` | Normal in-band value for a device+metric |
+| `src/generator/anomalyInjector.ts` | At `ANOMALY_RATE`, replace with an out-of-band spike |
+| `src/generator/dropoutController.ts` | Per-device silence-window state machine; a silent device is skipped entirely so downstream health goes online → stale → offline |
+| `src/generator/readingGenerator.ts` | One tick → one `Reading` (or none, if the picked device is silent) |
+| `src/generator/emitter.ts` | Interval scheduler + `EventEmitter` emitting `reading` |
+| `src/http/sseHub.ts` | Subscriber registry, SSE headers, `event: reading` frames, keepalive comments, cleanup on client close |
+| `src/http/server.ts` | Express app: `/stream`, `/healthz` |
+| `src/index.ts` | Wiring + graceful shutdown |
 
-**Verification gate:** the final task reports real output from `npx tsc --noEmit` and `npx vitest run --coverage` — no success claimed without it.
+**Error handling:** invalid config exits non-zero at startup; a dead SSE socket is unregistered rather than throwing; `/healthz` reports uptime, subscriber count, and total readings emitted.
 
-**Note:** this plan touches only `analytics-api` in `new-test2`. The Telemetry Generator and Dashboard build-outs stay separate.
+### Global rules honored
+Functions ≤25 lines, nesting ≤3, camelCase/PascalCase, docstrings explaining *why*, Vitest, ≥80% coverage, integration tests for both routes. No outbound network exists in this component, so the "mock external calls" rule is vacuous here.
+
+### Verification gate
+Final task reports real output from `npx tsc --noEmit` and `npx vitest run --coverage`. Coverage below 80% or any type error means the task is not done. (`run_command` has a 15s timeout — if the full suite can't finish in one call I'll run it in targeted slices and say so explicitly.)
+
+### Out of scope / follow-ups
+- The `telemetry-generator → analytics-api` connection is **not declared on either canvas**, and `new-test2` has no source and no `GENERATOR_URL` config declared. This plan does not touch `new-test2`. Once the generator is up I'll flag the concrete wire contract (`GET /stream`, `event: reading`, JSON `Reading` payload, default port 4001) so the Analytics API build-out can bind to it.
+- No persistence — the generator is stateless beyond in-process dropout state, by design.
+
+### Tasks
+1. Scaffold repo (package.json, tsconfig, vitest config, .gitignore, scripts)
+2. Config module + tests
+3. Reading type, fleet, metric profiles + tests
+4. Value synthesizer + tests
+5. Anomaly injector + tests
+6. Dropout controller + tests
+7. Reading generator + tests
+8. Emitter/scheduler + fake-timer tests
+9. SSE hub + Express server + integration tests for `/stream` and `/healthz`
+10. Entrypoint wiring + graceful shutdown
+11. Verify: `tsc --noEmit`, `vitest run --coverage` ≥ 80%
