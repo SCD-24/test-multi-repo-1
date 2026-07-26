@@ -1,0 +1,18 @@
+{
+  "id": "rms1ri7iu",
+  "command": "npx vitest run test/generator/valueSynthesizer.test.ts 2>&1 | tail -10",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/86afea95fe5e8a24/bf1222d1-b5d1-4c1f-905f-654351dc99b6\n\n ✓ test/generator/valueSynthesizer.test.ts (7 tests) 8ms\n\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n   Start at  14:16:20\n   Duration  597ms (transform 43ms, setup 0ms, collect 45ms, tests 8ms, environment 0ms, prepare 61ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/generator/valueSynthesizer.test.ts (7 tests) 8ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:16:20.886Z"
+}

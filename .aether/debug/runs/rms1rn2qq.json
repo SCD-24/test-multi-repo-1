@@ -1,0 +1,23 @@
+{
+  "id": "rms1rn2qq",
+  "command": "npx vitest run test/http 2>&1 | tail -25",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/86afea95fe5e8a24/bf1222d1-b5d1-4c1f-905f-654351dc99b6\n\n ✓ test/http/sseHub.test.ts (8 tests) 9ms\n ✓ test/http/server.test.ts (4 tests) 100ms\n\n Test Files  2 passed (2)\n      Tests  12 passed (12)\n   Start at  14:20:07\n   Duration  821ms (transform 116ms, setup 0ms, collect 221ms, tests 109ms, environment 0ms, prepare 220ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/http/sseHub.test.ts (8 tests) 9ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/server.test.ts (4 tests) 100ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:20:07.970Z"
+}

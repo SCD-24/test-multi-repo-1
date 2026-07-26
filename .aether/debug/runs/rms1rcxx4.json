@@ -1,0 +1,12 @@
+{
+  "id": "rms1rcxx4",
+  "command": "node -v; npm -v; pwd; ls -a",
+  "exitCode": 0,
+  "stdout": "exit 0\nv22.22.2\n10.9.7\n/home/glenn/.aether-ide/worktrees/86afea95fe5e8a24/bf1222d1-b5d1-4c1f-905f-654351dc99b6\n.\n..\n.aether\naether\nCLAUDE.md\ndocs\n.git",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:12:15.160Z"
+}
