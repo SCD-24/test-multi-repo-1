@@ -39,6 +39,10 @@ A single sensor measurement emitted by a device: { id, deviceId, siteId, metric,
 
 The backend's in-memory store holding the last 60 minutes of readings; evicts anything past that horizon. No persistence beyond this window.
 
+### Rolling Window
+
+You decide — pick one, make it configurable
+
 ### Stale
 
 A response flag (stale: true) the backend sets on all responses when its connection to the generator is down; it keeps serving whatever the ring buffer holds. Distinct from the dashboard's own SSE-disconnected state.

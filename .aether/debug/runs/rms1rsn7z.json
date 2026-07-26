@@ -1,0 +1,23 @@
+{
+  "id": "rms1rsn7z",
+  "command": "cd /mnt/projects/code/test/new-workspace-test/new-test2 && npx tsc --noEmit && npx vitest run test/analytics/deviceHealth.test.ts test/analytics/kpis.test.ts 2>&1 | tail -14",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v3.2.7 /mnt/projects/code/test/new-workspace-test/new-test2\n\n ✓ test/analytics/deviceHealth.test.ts (19 tests) 6ms\n ✓ test/analytics/kpis.test.ts (7 tests) 4ms\n\n Test Files  2 passed (2)\n      Tests  26 passed (26)\n   Start at  14:24:26\n   Duration  638ms (transform 88ms, setup 0ms, collect 109ms, tests 10ms, environment 1ms, prepare 156ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/analytics/deviceHealth.test.ts (19 tests) 6ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/analytics/kpis.test.ts (7 tests) 4ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:24:27.791Z"
+}

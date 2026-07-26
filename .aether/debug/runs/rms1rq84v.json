@@ -1,0 +1,18 @@
+{
+  "id": "rms1rq84v",
+  "command": "cd /mnt/projects/code/test/new-workspace-test/new-test2 && npx tsc --noEmit && npx vitest run test/analytics/buckets.test.ts 2>&1 | tail -12",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v3.2.7 /mnt/projects/code/test/new-workspace-test/new-test2\n\n ✓ test/analytics/buckets.test.ts (18 tests) 14ms\n\n Test Files  1 passed (1)\n      Tests  18 passed (18)\n   Start at  14:22:33\n   Duration  684ms (transform 72ms, setup 0ms, collect 64ms, tests 14ms, environment 0ms, prepare 96ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/analytics/buckets.test.ts (18 tests) 14ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:22:34.927Z"
+}

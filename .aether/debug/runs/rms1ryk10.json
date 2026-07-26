@@ -1,0 +1,28 @@
+{
+  "id": "rms1ryk10",
+  "command": "cd /mnt/projects/code/test/new-workspace-test/new-test2 && npx tsc --noEmit && npx vitest run test/ingest 2>&1 | tail -25",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v3.2.7 /mnt/projects/code/test/new-workspace-test/new-test2\n\n ✓ test/ingest/sseParser.test.ts (12 tests) 6ms\n ✓ test/ingest/generatorClient.test.ts (11 tests) 4282ms\n   ✓ GeneratorClient against a live fake generator > stop() closes the stream and stays down  4011ms\n\n Test Files  2 passed (2)\n      Tests  23 passed (23)\n   Start at  14:28:58\n   Duration  5.00s (transform 103ms, setup 0ms, collect 190ms, tests 4.29s, environment 0ms, prepare 137ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/ingest/sseParser.test.ts (12 tests) 6ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/ingest/generatorClient.test.ts (11 tests) 4282ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "GeneratorClient against a live fake generator > stop() closes the stream and stays down  4011ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:29:03.588Z"
+}

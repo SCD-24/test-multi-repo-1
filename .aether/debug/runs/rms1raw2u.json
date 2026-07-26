@@ -1,0 +1,18 @@
+{
+  "id": "rms1raw2u",
+  "command": "cd /mnt/projects/code/test/new-workspace-test/new-test2 && npx tsc --noEmit && npx vitest run test/config.test.ts 2>&1 | tail -20",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v3.2.7 /mnt/projects/code/test/new-workspace-test/new-test2\n\n ✓ test/config.test.ts (19 tests) 10ms\n\n Test Files  1 passed (1)\n      Tests  19 passed (19)\n   Start at  14:10:38\n   Duration  606ms (transform 43ms, setup 0ms, collect 35ms, tests 10ms, environment 0ms, prepare 72ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/config.test.ts (19 tests) 10ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:10:39.462Z"
+}

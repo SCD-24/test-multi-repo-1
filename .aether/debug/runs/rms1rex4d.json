@@ -1,0 +1,18 @@
+{
+  "id": "rms1rex4d",
+  "command": "cd /mnt/projects/code/test/new-workspace-test/new-test2 && npx tsc --noEmit && npx vitest run test/store/ringBuffer.test.ts 2>&1 | tail -20",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v3.2.7 /mnt/projects/code/test/new-workspace-test/new-test2\n\n ✓ test/store/ringBuffer.test.ts (20 tests) 13ms\n\n Test Files  1 passed (1)\n      Tests  20 passed (20)\n   Start at  14:13:46\n   Duration  632ms (transform 67ms, setup 0ms, collect 54ms, tests 13ms, environment 0ms, prepare 111ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/store/ringBuffer.test.ts (20 tests) 13ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:13:47.437Z"
+}
