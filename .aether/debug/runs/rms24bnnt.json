@@ -1,0 +1,18 @@
+{
+  "id": "rms24bnnt",
+  "command": "cd ../new-test2 && npx vitest run test/http/stream.test.ts 2>&1 | tail -15",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v3.2.7 /mnt/projects/code/test/new-workspace-test/new-test2\n\n ✓ test/http/stream.test.ts (11 tests) 429ms\n\n Test Files  1 passed (1)\n      Tests  11 passed (11)\n   Start at  20:15:07\n   Duration  2.02s (transform 357ms, setup 0ms, collect 546ms, tests 429ms, environment 0ms, prepare 205ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/http/stream.test.ts (11 tests) 429ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T18:15:10.217Z"
+}

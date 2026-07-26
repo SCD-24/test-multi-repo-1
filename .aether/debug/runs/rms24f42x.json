@@ -1,0 +1,38 @@
+{
+  "id": "rms24f42x",
+  "command": "cd ../new-test2 && npm run typecheck 2>&1 | tail -10 && npx vitest run test/http test/ingest test/config 2>&1 | tail -15",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n> analytics-api@0.1.0 typecheck\n> tsc --noEmit\n\n\n RUN  v3.2.7 /mnt/projects/code/test/new-workspace-test/new-test2\n\n ✓ test/ingest/sseParser.test.ts (12 tests) 14ms\n ✓ test/config.test.ts (25 tests) 29ms\n ✓ test/http/server.test.ts (41 tests) 448ms\n ✓ test/ingest/generatorClient.test.ts (12 tests) 595ms\n ✓ test/http/stream.test.ts (11 tests) 482ms\n\n Test Files  5 passed (5)\n      Tests  101 passed (101)\n   Start at  20:17:48\n   Duration  2.17s (transform 738ms, setup 0ms, collect 1.91s, tests 1.57s, environment 3ms, prepare 1.29s)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/ingest/sseParser.test.ts (12 tests) 14ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/config.test.ts (25 tests) 29ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/server.test.ts (41 tests) 448ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/ingest/generatorClient.test.ts (12 tests) 595ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/stream.test.ts (11 tests) 482ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T18:17:51.465Z"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "rms243bh4",
+  "command": "npx vitest run test/http/streamContract.test.ts 2>&1 | tail -40",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /mnt/projects/code/test/new-workspace-test/new-test1\n\n ✓ test/http/streamContract.test.ts (6 tests) 86ms\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  20:08:40\n   Duration  764ms (transform 97ms, setup 0ms, collect 145ms, tests 86ms, environment 0ms, prepare 110ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/http/streamContract.test.ts (6 tests) 86ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T18:08:41.176Z"
+}

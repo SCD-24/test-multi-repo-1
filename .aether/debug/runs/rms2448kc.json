@@ -1,0 +1,28 @@
+{
+  "id": "rms2448kc",
+  "command": "npx vitest run test/http 2>&1 | tail -20",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /mnt/projects/code/test/new-workspace-test/new-test1\n\n ✓ test/http/sseHub.test.ts (8 tests) 11ms\n ✓ test/http/server.test.ts (4 tests) 101ms\n ✓ test/http/streamContract.test.ts (6 tests) 90ms\n\n Test Files  3 passed (3)\n      Tests  18 passed (18)\n   Start at  20:09:23\n   Duration  770ms (transform 126ms, setup 0ms, collect 332ms, tests 201ms, environment 1ms, prepare 299ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/http/sseHub.test.ts (8 tests) 11ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/server.test.ts (4 tests) 101ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/streamContract.test.ts (6 tests) 90ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T18:09:24.060Z"
+}

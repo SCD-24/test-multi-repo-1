@@ -1,0 +1,23 @@
+{
+  "id": "rms24d41e",
+  "command": "cd ../new-test2 && npx vitest run test/ingest 2>&1 | tail -20",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v3.2.7 /mnt/projects/code/test/new-workspace-test/new-test2\n\n ✓ test/ingest/sseParser.test.ts (12 tests) 11ms\n ✓ test/ingest/generatorClient.test.ts (12 tests) 463ms\n\n Test Files  2 passed (2)\n      Tests  24 passed (24)\n   Start at  20:16:15\n   Duration  1.86s (transform 265ms, setup 0ms, collect 434ms, tests 474ms, environment 2ms, prepare 484ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/ingest/sseParser.test.ts (12 tests) 11ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/ingest/generatorClient.test.ts (12 tests) 463ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T18:16:18.098Z"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "rms24lhbw",
+  "command": "for d in ../new-test1 ../new-test2 ../new-test3; do echo \"== $d\"; cat $d/.gitignore 2>/dev/null; echo \"-- status:\"; (cd $d && git check-ignore -v .env.example 2>&1 || echo \"NOT ignored\"); done",
+  "exitCode": 0,
+  "stdout": "exit 0\n== ../new-test1\nnode_modules/\ndist/\ncoverage/\n*.log\n.env\n.DS_Store\n-- status:\nNOT ignored\n== ../new-test2\nnode_modules/\ndist/\ncoverage/\n*.log\n.env\n.env.local\n.DS_Store\n-- status:\nNOT ignored\n== ../new-test3\nnode_modules/\ndist/\ncoverage/\n*.log\n.env\n.env.*\n# The example carries no secrets and documents the API URL — keep it tracked.\n!.env.example\n.DS_Store\n-- status:\n.gitignore:8:!.env.example\t.env.example",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T18:22:48.572Z"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "rms249gos",
+  "command": "cd ../new-test2 && npm run typecheck 2>&1 | tail -20",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n> analytics-api@0.1.0 typecheck\n> tsc --noEmit",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T18:13:27.868Z"
+}

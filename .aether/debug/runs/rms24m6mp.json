@@ -1,0 +1,68 @@
+{
+  "id": "rms24m6mp",
+  "command": "cd ../new-test3 && npm run typecheck 2>&1 | tail -10 && npm test 2>&1 | tail -25",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n> dashboard@1.0.0 typecheck\n> tsc --noEmit\n\n\n> dashboard@1.0.0 test\n> vitest run\n\n\n RUN  v2.1.9 /mnt/projects/code/test/new-workspace-test/new-test3\n\n ✓ src/config.test.ts (6 tests) 6ms\n ✓ src/hooks/streamManager.test.ts (13 tests) 15ms\n ✓ src/api/client.test.ts (8 tests) 14ms\n ✓ src/state/rollingSeries.test.ts (9 tests) 12ms\n ✓ src/components/StatusBanners.test.tsx (6 tests) 76ms\n ✓ src/components/DeviceHealthGrid.test.tsx (6 tests) 67ms\n ✓ src/hooks/useAnalyticsStream.test.ts (6 tests) 29ms\n ✓ src/components/KpiTiles.test.tsx (7 tests) 123ms\n ✓ src/components/AnomalyList.test.tsx (6 tests) 165ms\n ✓ src/components/MetricChart.test.tsx (5 tests) 188ms\n ✓ src/App.test.tsx (7 tests) 261ms\n\n Test Files  11 passed (11)\n      Tests  79 passed (79)\n   Start at  20:23:19\n   Duration  1.80s (transform 485ms, setup 2.31s, collect 1.35s, tests 956ms, environment 5.58s, prepare 1.16s)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "src/config.test.ts (6 tests) 6ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/hooks/streamManager.test.ts (13 tests) 15ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/api/client.test.ts (8 tests) 14ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/state/rollingSeries.test.ts (9 tests) 12ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/StatusBanners.test.tsx (6 tests) 76ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/DeviceHealthGrid.test.tsx (6 tests) 67ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/hooks/useAnalyticsStream.test.ts (6 tests) 29ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/KpiTiles.test.tsx (7 tests) 123ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/AnomalyList.test.tsx (6 tests) 165ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/MetricChart.test.tsx (5 tests) 188ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/App.test.tsx (7 tests) 261ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T18:23:21.361Z"
+}

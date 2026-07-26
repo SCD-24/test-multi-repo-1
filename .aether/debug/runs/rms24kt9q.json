@@ -1,0 +1,68 @@
+{
+  "id": "rms24kt9q",
+  "command": "cd ../new-test3 && npx vitest run 2>&1 | tail -25",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /mnt/projects/code/test/new-workspace-test/new-test3\n\n ✓ src/config.test.ts (6 tests) 4ms\n ✓ src/state/rollingSeries.test.ts (9 tests) 8ms\n ✓ src/hooks/streamManager.test.ts (13 tests) 15ms\n ✓ src/api/client.test.ts (8 tests) 16ms\n ✓ src/hooks/useAnalyticsStream.test.ts (6 tests) 38ms\n ✓ src/components/DeviceHealthGrid.test.tsx (6 tests) 87ms\n ✓ src/components/StatusBanners.test.tsx (6 tests) 88ms\n ✓ src/components/AnomalyList.test.tsx (6 tests) 165ms\n ✓ src/components/KpiTiles.test.tsx (7 tests) 164ms\n ✓ src/components/MetricChart.test.tsx (5 tests) 209ms\n ✓ src/App.test.tsx (7 tests) 297ms\n\n Test Files  11 passed (11)\n      Tests  79 passed (79)\n   Start at  20:22:15\n   Duration  1.89s (transform 517ms, setup 2.70s, collect 1.42s, tests 1.09s, environment 5.81s, prepare 1.19s)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "src/config.test.ts (6 tests) 4ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/state/rollingSeries.test.ts (9 tests) 8ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/hooks/streamManager.test.ts (13 tests) 15ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/api/client.test.ts (8 tests) 16ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/hooks/useAnalyticsStream.test.ts (6 tests) 38ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/DeviceHealthGrid.test.tsx (6 tests) 87ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/StatusBanners.test.tsx (6 tests) 88ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/AnomalyList.test.tsx (6 tests) 165ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/KpiTiles.test.tsx (7 tests) 164ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/MetricChart.test.tsx (5 tests) 209ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/App.test.tsx (7 tests) 297ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T18:22:17.390Z"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rms24aqls",
+  "command": "cd ../new-test2 && npx vitest run test/http/server.test.ts 2>&1 | tail -30",
+  "exitCode": 0,
+  "stdout": "exit 0\n   ✓ CORS > answers a preflight with 204 instead of falling through to the 404 handler 3ms\n   ✓ CORS > honours a non-default origin 3ms\n   ✓ CORS > falls back to the declared default origin when none is injected 3ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  test/http/server.test.ts > CORS > allows the configured origin on /api/timeseries\nError: expected 200 \"OK\", got 400 \"Bad Request\"\n ❯ test/http/server.test.ts:263:60\n    261|   it.each(READ_ROUTES)('allows the configured origin on %s', async (ro…\n    262|     const harness = createHarness({ startAt: T0, corsOrigin: 'http://l…\n    263|     const response = await request(harness.app).get(route).expect(200);\n       |                                                            ^\n    264|     expect(response.headers['access-control-allow-origin']).toBe('http…\n    265|     expect(response.headers['vary']).toBe('Origin');\n ❯ Test._assertStatus node_modules/supertest/lib/test.js:309:14\n ❯ node_modules/supertest/lib/test.js:365:13\n ❯ Test._assertFunction node_modules/supertest/lib/test.js:342:13\n ❯ Test.assert node_modules/supertest/lib/test.js:195:23\n ❯ localAssert node_modules/supertest/lib/test.js:138:14\n ❯ Server.<anonymous> node_modules/supertest/lib/test.js:152:11\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed | 39 passed (40)\n   Start at  20:14:24\n   Duration  1.81s (transform 311ms, setup 0ms, collect 580ms, tests 224ms, environment 1ms, prepare 244ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "CORS > answers a preflight with 204 instead of falling through to the 404 handler 3ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "CORS > honours a non-default origin 3ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "CORS > falls back to the declared default origin when none is injected 3ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/server.test.ts > CORS > allows the configured origin on /api/timeseries",
+      "status": "fail",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T18:14:27.376Z"
+}
