@@ -1,0 +1,18 @@
+{
+  "id": "rms1rla59",
+  "command": "npx vitest run test/generator/emitter.test.ts 2>&1 | tail -12",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/86afea95fe5e8a24/bf1222d1-b5d1-4c1f-905f-654351dc99b6\n\n ✓ test/generator/emitter.test.ts (3 tests) 5ms\n\n Test Files  1 passed (1)\n      Tests  3 passed (3)\n   Start at  14:18:43\n   Duration  580ms (transform 47ms, setup 0ms, collect 40ms, tests 5ms, environment 0ms, prepare 89ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/generator/emitter.test.ts (3 tests) 5ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:18:44.253Z"
+}

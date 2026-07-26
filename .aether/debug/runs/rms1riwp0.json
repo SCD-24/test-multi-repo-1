@@ -1,0 +1,18 @@
+{
+  "id": "rms1riwp0",
+  "command": "npx vitest run test/generator/anomalyInjector.test.ts 2>&1 | tail -12",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/86afea95fe5e8a24/bf1222d1-b5d1-4c1f-905f-654351dc99b6\n\n ✓ test/generator/anomalyInjector.test.ts (6 tests) 7ms\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  14:16:52\n   Duration  1.02s (transform 102ms, setup 0ms, collect 93ms, tests 7ms, environment 0ms, prepare 119ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/generator/anomalyInjector.test.ts (6 tests) 7ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:16:53.508Z"
+}

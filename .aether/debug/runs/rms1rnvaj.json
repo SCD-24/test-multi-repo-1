@@ -1,0 +1,28 @@
+{
+  "id": "rms1rnvaj",
+  "command": "npx vitest run --coverage 2>&1 | tail -30",
+  "exitCode": 0,
+  "stdout": "exit 0\n ✓ test/generator/readingGenerator.test.ts (6 tests) 20ms\n ✓ test/config.test.ts (16 tests) 11ms\n ✓ test/http/server.test.ts (4 tests) 207ms\n\n Test Files  11 passed (11)\n      Tests  69 passed (69)\n   Start at  14:20:43\n   Duration  1.61s (transform 611ms, setup 0ms, collect 1.35s, tests 332ms, environment 7ms, prepare 2.55s)\n\n % Coverage report from v8\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |     100 |      100 |     100 |     100 |                   \n src               |     100 |      100 |     100 |     100 |                   \n  config.ts        |     100 |      100 |     100 |     100 |                   \n src/domain        |     100 |      100 |     100 |     100 |                   \n  fleet.ts         |     100 |      100 |     100 |     100 |                   \n  ...icProfiles.ts |     100 |      100 |     100 |     100 |                   \n  reading.ts       |     100 |      100 |     100 |     100 |                   \n src/generator     |     100 |      100 |     100 |     100 |                   \n  ...lyInjector.ts |     100 |      100 |     100 |     100 |                   \n  ...Controller.ts |     100 |      100 |     100 |     100 |                   \n  emitter.ts       |     100 |      100 |     100 |     100 |                   \n  ...gGenerator.ts |     100 |      100 |     100 |     100 |                   \n  ...ynthesizer.ts |     100 |      100 |     100 |     100 |                   \n src/http          |     100 |      100 |     100 |     100 |                   \n  server.ts        |     100 |      100 |     100 |     100 |                   \n  sseHub.ts        |     100 |      100 |     100 |     100 |                   \n-------------------|---------|----------|---------|---------|-------------------",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/generator/readingGenerator.test.ts (6 tests) 20ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/config.test.ts (16 tests) 11ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/server.test.ts (4 tests) 207ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:20:44.971Z"
+}

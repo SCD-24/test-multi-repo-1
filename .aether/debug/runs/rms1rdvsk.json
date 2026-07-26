@@ -1,0 +1,12 @@
+{
+  "id": "rms1rdvsk",
+  "command": "npm install --no-audit --no-fund > /tmp/npm-t1.log 2>&1 &\nsleep 14; tail -3 /tmp/npm-t1.log",
+  "exitCode": 0,
+  "stdout": "exit 0\nnpm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 223 packages in 3s",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T12:12:59.060Z"
+}

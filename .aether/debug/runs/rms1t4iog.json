@@ -1,0 +1,18 @@
+{
+  "id": "rms1t4iog",
+  "command": "cd /home/glenn/.aether-ide/worktrees/11af4c5468d9fd20/bf1222d1-b5d1-4c1f-905f-654351dc99b6 && npx vitest run src/components/StatusBanners.test.tsx 2>&1 | tail -20",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/11af4c5468d9fd20/bf1222d1-b5d1-4c1f-905f-654351dc99b6\n\n ✓ src/components/StatusBanners.test.tsx (6 tests) 51ms\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  15:01:40\n   Duration  906ms (transform 39ms, setup 94ms, collect 18ms, tests 51ms, environment 278ms, prepare 69ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "src/components/StatusBanners.test.tsx (6 tests) 51ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T13:01:41.392Z"
+}

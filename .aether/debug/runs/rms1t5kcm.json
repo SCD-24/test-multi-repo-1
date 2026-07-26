@@ -1,0 +1,12 @@
+{
+  "id": "rms1t5kcm",
+  "command": "cd /home/glenn/.aether-ide/worktrees/11af4c5468d9fd20/bf1222d1-b5d1-4c1f-905f-654351dc99b6 && grep -n \"export\" src/api/client.ts | head -30; echo === CONFIG; cat vitest.config.ts",
+  "exitCode": 0,
+  "stdout": "exit 0\n17:export class ApiError extends Error {\n27:export interface ClientOptions {\n34:export interface HydrationResult {\n56:export function fetchKpis(options: ClientOptions = {}): Promise<Envelope<Kpis>> {\n60:export function fetchDevices(options: ClientOptions = {}): Promise<Envelope<DeviceHealth[]>> {\n64:export function fetchAnomalies(options: ClientOptions = {}): Promise<Envelope<AnomalyRecord[]>> {\n72:export async function hydrate(options: ClientOptions = {}): Promise<HydrationResult> {\n=== CONFIG\nimport { defineConfig } from 'vitest/config';\nimport react from '@vitejs/plugin-react';\n\nexport default defineConfig({\n  plugins: [react()],\n  test: {\n    globals: true,\n    environment: 'jsdom',\n    setupFiles: ['./test/setup.ts'],\n    include: ['src/**/*.test.{ts,tsx}'],\n    coverage: {\n      provider: 'v8',\n      reporter: ['text', 'json-summary'],\n      include: ['src/**/*.{ts,tsx}'],\n      // main.tsx only mounts React into the DOM, and *.test.* files are the tests\n      // themselves - neither carries behaviour worth a coverage signal.\n      exclude: ['src/main.tsx', 'src/**/*.test.{ts,tsx}', 'src/test-utils/**'],\n      thresholds: {\n        lines: 80,\n        functions: 80,\n        branches: 80,\n        statements: 80,\n      },\n    },\n  },\n});",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-26T13:02:30.214Z"
+}
