@@ -3,7 +3,7 @@
 
 # Architecture Overview
 
-1 component(s) declared on the architecture canvas. Topology: [system-map.md](system-map.md).
+2 component(s) declared on the architecture canvas. Topology: [system-map.md](system-map.md).
 <!-- generated:end cap:overview-intro -->
 
 <!-- generated:start comp:telemetry-generator -->
@@ -15,7 +15,7 @@ Synthesizes IoT sensor telemetry for a fixed fleet of 12 Devices across 3 sites 
 **Tech:** ["Node.js", "TypeScript", "Express (HTTP + SSE)", "Vitest"]
 <!-- generated:end comp:telemetry-generator -->
 
-
-
-
-
+<!-- generated:start comp:object-generator -->
+> **Not verified at the current commit** — source has changed since the last full sweep, or none has run. Treat this section as a snapshot and verify against source before relying on it.
+## Object Generator (`object-generator`, BACKEND)
+<!-- generated:end comp:object-generator -->

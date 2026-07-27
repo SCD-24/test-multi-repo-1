@@ -57,11 +57,12 @@ Use these exact names and ids when discussing the architecture.
 
 | Name | Id | Type |
 |---|---|---|
+| Object Generator | `object-generator` | backend |
 | Telemetry Generator | `telemetry-generator` | backend |
 <!-- generated:end cap:canonical-names -->
 
 <!-- generated:start cap:system-boundary -->
 ## System Boundary
 
-The declared system consists of 1 component(s) and 0 connection(s) — see [the system map](../architecture/system-map.md). Anything not declared there is external to this system.
+The declared system consists of 2 component(s) and 0 connection(s) — see [the system map](../architecture/system-map.md). Anything not declared there is external to this system.
 <!-- generated:end cap:system-boundary -->

@@ -58,7 +58,6 @@ Canonical component names projected from the architecture canvas.
 - **Telemetry Generator** (`telemetry-generator`) — backend component. Synthesizes IoT sensor telemetry for a fixed fleet of 12 Devices across 3 sites (site-north, site-central, site-south), each emitting temperature (C), humidity (%), and power_draw (W) Readings. Deliberately injects Anomaly spikes (out-of-band values) so the backend has something to detect, and injects Device dropouts so devices transition online → stale → offline. Exposes a streaming endpoint the Analytics API consumes. Owns the source of truth for what a Reading looks like; has no inbound dependencies.
 <!-- generated:end comp:telemetry-generator -->
 
-
-
-
-
+<!-- generated:start comp:object-generator -->
+- **Object Generator** (`object-generator`) — backend component.
+<!-- generated:end comp:object-generator -->
