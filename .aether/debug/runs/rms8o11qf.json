@@ -1,0 +1,12 @@
+{
+  "id": "rms8o11qf",
+  "command": "npm install --no-audit --no-fund 2>&1 | tail -5",
+  "exitCode": 0,
+  "stdout": "exit 0\n\nadded 93 packages in 2s",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-31T08:13:24.615Z"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "rms8o15wa",
+  "command": "npm run typecheck:server 2>&1 | tail -20",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n> dashboard@1.0.0 typecheck:server\n> tsc -p server/tsconfig.json --noEmit",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-31T08:13:30.010Z"
+}

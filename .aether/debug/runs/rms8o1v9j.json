@@ -1,0 +1,18 @@
+{
+  "id": "rms8o1v9j",
+  "command": "timeout 200 npx vitest run --coverage 2>&1 | tail -30; echo \"EXIT=$?\"",
+  "exitCode": 0,
+  "stdout": "exit 0\n ✓ src/components/MetricChart.test.tsx (5 tests) 304ms\n\n Test Files  24 passed (24)\n      Tests  322 passed (322)\n   Start at  10:13:58\n   Duration  4.45s (transform 2.06s, setup 3.48s, collect 5.46s, tests 4.29s, environment 10.83s, prepare 6.53s)\n\n % Coverage report from v8\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |   98.71 |    91.13 |   97.72 |   98.71 |                   \n src               |     100 |    93.54 |     100 |     100 |                   \n  App.tsx          |     100 |     92.3 |     100 |     100 | 76,111            \n  config.ts        |     100 |      100 |     100 |     100 |                   \n  types.ts         |     100 |      100 |     100 |     100 |                   \n src/api           |     100 |    94.44 |     100 |     100 |                   \n  client.ts        |     100 |    94.44 |     100 |     100 | 42                \n src/components    |   97.31 |    96.07 |     100 |   97.31 |                   \n  AnomalyList.tsx  |     100 |      100 |     100 |     100 |                   \n  ...ealthGrid.tsx |     100 |      100 |     100 |     100 |                   \n  KpiTiles.tsx     |     100 |      100 |     100 |     100 |                   \n  MetricChart.tsx  |   86.48 |       75 |     100 |   86.48 | 50-55             \n  ...usBanners.tsx |     100 |      100 |     100 |     100 |                   \n src/hooks         |   98.91 |    76.47 |    90.9 |   98.91 |                   \n  streamManager.ts |     100 |     87.5 |     100 |     100 | 52-53,82          \n  ...ticsStream.ts |   97.05 |       50 |   66.66 |   97.05 | 33                \n src/state         |     100 |    95.83 |     100 |     100 |                   \n  rollingSeries.ts |     100 |    95.83 |     100 |     100 | 68                \n-------------------|---------|----------|---------|---------|-------------------\nEXIT=0",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "src/components/MetricChart.test.tsx (5 tests) 304ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-31T08:14:02.887Z"
+}

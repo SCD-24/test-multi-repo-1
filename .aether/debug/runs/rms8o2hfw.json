@@ -1,0 +1,12 @@
+{
+  "id": "rms8o2hfw",
+  "command": "rm -rf src test tsconfig.json vitest.config.ts .env.example coverage node_modules/.cache && ls -a",
+  "exitCode": 0,
+  "stdout": "exit 0\n.\n..\n.aether\nCLAUDE.md\ndocs\n.git\n.gitignore\nnode_modules\npackage.json\npackage-lock.json\nREADME.md",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-31T08:14:31.628Z"
+}

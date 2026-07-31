@@ -1,0 +1,133 @@
+{
+  "id": "rms8o1gph",
+  "command": "timeout 180 npx vitest run 2>&1 | tail -35",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /mnt/projects/code/test/new-workspace-test/new-test3\n\n ✓ |analytics-api| test/ingest/sseParser.test.ts (12 tests) 15ms\n ✓ |analytics-api| test/domain/reading.test.ts (28 tests) 16ms\n ✓ |analytics-api| test/analytics/stats.test.ts (23 tests) 17ms\n ✓ |analytics-api| test/config.test.ts (25 tests) 23ms\n ✓ |analytics-api| test/store/ringBuffer.test.ts (20 tests) 34ms\n ✓ |analytics-api| test/analytics/deviceHealth.test.ts (19 tests) 14ms\n ✓ |analytics-api| test/analytics/kpis.test.ts (7 tests) 19ms\n ✓ |analytics-api| test/analytics/anomalyDetector.test.ts (16 tests) 27ms\n ✓ |analytics-api| test/analytics/buckets.test.ts (18 tests) 45ms\n ✓ |analytics-api| test/analytics/snapshot.test.ts (11 tests) 34ms\n ✓ |analytics-api| test/http/server.test.ts (41 tests) 471ms\n ✓ |analytics-api| test/ingest/generatorClient.test.ts (12 tests) 741ms\n ✓ |analytics-api| test/http/stream.test.ts (11 tests) 744ms\n ✓ src/api/client.test.ts (8 tests) 35ms\n ✓ src/state/rollingSeries.test.ts (9 tests) 20ms\n ✓ src/config.test.ts (6 tests) 11ms\n ✓ src/hooks/streamManager.test.ts (13 tests) 37ms\n ✓ src/components/StatusBanners.test.tsx (6 tests) 195ms\n ✓ src/components/DeviceHealthGrid.test.tsx (6 tests) 144ms\n ✓ src/hooks/useAnalyticsStream.test.ts (6 tests) 94ms\n ✓ src/components/KpiTiles.test.tsx (7 tests) 284ms\n ✓ src/components/AnomalyList.test.tsx (6 tests) 369ms\n ✓ src/components/MetricChart.test.tsx (5 tests) 293ms\n ✓ src/App.test.tsx (7 tests) 430ms\n\n Test Files  24 passed (24)\n      Tests  322 passed (322)\n   Start at  10:13:38\n   Duration  5.29s (transform 2.55s, setup 6.04s, collect 7.42s, tests 4.11s, environment 15.20s, prepare 6.55s)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "|analytics-api| test/ingest/sseParser.test.ts (12 tests) 15ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/domain/reading.test.ts (28 tests) 16ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/analytics/stats.test.ts (23 tests) 17ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/config.test.ts (25 tests) 23ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/store/ringBuffer.test.ts (20 tests) 34ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/analytics/deviceHealth.test.ts (19 tests) 14ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/analytics/kpis.test.ts (7 tests) 19ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/analytics/anomalyDetector.test.ts (16 tests) 27ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/analytics/buckets.test.ts (18 tests) 45ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/analytics/snapshot.test.ts (11 tests) 34ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/http/server.test.ts (41 tests) 471ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/ingest/generatorClient.test.ts (12 tests) 741ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "|analytics-api| test/http/stream.test.ts (11 tests) 744ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/api/client.test.ts (8 tests) 35ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/state/rollingSeries.test.ts (9 tests) 20ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/config.test.ts (6 tests) 11ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/hooks/streamManager.test.ts (13 tests) 37ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/StatusBanners.test.tsx (6 tests) 195ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/DeviceHealthGrid.test.tsx (6 tests) 144ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/hooks/useAnalyticsStream.test.ts (6 tests) 94ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/KpiTiles.test.tsx (7 tests) 284ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/AnomalyList.test.tsx (6 tests) 369ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/components/MetricChart.test.tsx (5 tests) 293ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "src/App.test.tsx (7 tests) 430ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-31T08:13:44.021Z"
+}

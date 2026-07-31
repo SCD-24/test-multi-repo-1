@@ -1,0 +1,12 @@
+{
+  "id": "rms8o19xh",
+  "command": "npm run typecheck 2>&1 | tail -20",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n> dashboard@1.0.0 typecheck\n> tsc --noEmit",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-31T08:13:35.237Z"
+}

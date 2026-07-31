@@ -1,0 +1,12 @@
+{
+  "id": "rms8nz7iz",
+  "command": "mkdir -p server && cp -r /mnt/projects/code/test/new-workspace-test/new-test2/src server/src && cp -r /mnt/projects/code/test/new-workspace-test/new-test2/test server/test && find server -type f | sort && echo \"---\" && find server -type f | wc -l",
+  "exitCode": 0,
+  "stdout": "exit 0\nserver/src/analytics/anomalyDetector.ts\nserver/src/analytics/buckets.ts\nserver/src/analytics/deviceHealth.ts\nserver/src/analytics/kpis.ts\nserver/src/analytics/snapshot.ts\nserver/src/analytics/stats.ts\nserver/src/config.ts\nserver/src/domain/reading.ts\nserver/src/domain/types.ts\nserver/src/http/cors.ts\nserver/src/http/server.ts\nserver/src/http/sseHub.ts\nserver/src/http/validation.ts\nserver/src/index.ts\nserver/src/ingest/generatorClient.ts\nserver/src/ingest/sseParser.ts\nserver/src/store/ringBuffer.ts\nserver/test/analytics/anomalyDetector.test.ts\nserver/test/analytics/buckets.test.ts\nserver/test/analytics/deviceHealth.test.ts\nserver/test/analytics/kpis.test.ts\nserver/test/analytics/snapshot.test.ts\nserver/test/analytics/stats.test.ts\nserver/test/config.test.ts\nserver/test/domain/reading.test.ts\nserver/test/helpers/fakeGenerator.ts\nserver/test/helpers/harness.ts\nserver/test/helpers/sseReader.ts\nserver/test/http/server.test.ts\nserver/test/http/stream.test.ts\nserver/test/ingest/generatorClient.test.ts\nserver/test/ingest/sseParser.test.ts\nserver/test/store/ringBuffer.test.ts\n---\n33",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-31T08:11:58.811Z"
+}

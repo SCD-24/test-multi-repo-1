@@ -1,0 +1,12 @@
+{
+  "id": "rms8o32zz",
+  "command": "node -e \"JSON.parse(require('fs').readFileSync('package.json','utf8')); console.log('package.json OK')\" && ls",
+  "exitCode": 0,
+  "stdout": "exit 0\npackage.json OK\nCLAUDE.md\ndocs\nnode_modules\npackage.json\npackage-lock.json\nREADME.md",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-07-31T08:14:59.567Z"
+}
