@@ -1,9 +1,22 @@
 import { EventEmitter } from 'node:events';
+import type { GeneratedObject } from '../domain/generatedObject.js';
+import type { GeneratorType } from '../domain/dataItem.js';
 import type { Reading } from '../domain/reading.js';
-import type { ReadingGenerator } from './readingGenerator.js';
 
-/** The single event this component publishes, as declared on the canvas. */
+/** The single event name used for telemetry readings, as declared on the canvas. */
 export const READING_EVENT = 'reading';
+
+/** The event name used for generic object items. */
+export const OBJECT_EVENT = 'object';
+
+/** Union of all data item types this emitter can carry. */
+export type DataItem = Reading | GeneratedObject;
+
+/** Maps each generator type to its SSE event name. */
+export const EVENT_FOR_TYPE: Readonly<Record<GeneratorType, string>> = {
+  telemetry: READING_EVENT,
+  object: OBJECT_EVENT,
+};
 
 export interface ReadingEmitter extends EventEmitter {
   /** Begin ticking; calling start twice is a no-op so wiring stays idempotent. */
@@ -11,13 +24,16 @@ export interface ReadingEmitter extends EventEmitter {
   /** Stop ticking and release the interval so the process can exit cleanly. */
   stop(): void;
   readonly running: boolean;
-  /** Total Readings emitted since start — surfaced by /healthz. */
+  /** Total items emitted since start — surfaced by /healthz. */
   readonly emittedCount: number;
 }
 
 export interface EmitterOptions {
-  readonly generator: ReadingGenerator;
+  /** Generator whose tick() produces a DataItem or undefined. */
+  readonly generator: { tick(): DataItem | undefined };
   readonly emitIntervalMs: number;
+  /** SSE event name to emit; defaults to READING_EVENT for backwards compatibility. */
+  readonly eventName?: string;
 }
 
 /**
@@ -28,14 +44,15 @@ export interface EmitterOptions {
  */
 export function createEmitter(options: EmitterOptions): ReadingEmitter {
   const emitter = new EventEmitter() as ReadingEmitter;
+  const eventName = options.eventName ?? READING_EVENT;
   let timer: NodeJS.Timeout | undefined;
   let emitted = 0;
 
   function tick(): void {
-    const reading: Reading | undefined = options.generator.tick();
-    if (!reading) return;
+    const item: DataItem | undefined = options.generator.tick();
+    if (!item) return;
     emitted += 1;
-    emitter.emit(READING_EVENT, reading);
+    emitter.emit(eventName, item);
   }
 
   Object.defineProperties(emitter, {

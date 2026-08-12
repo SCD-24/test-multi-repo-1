@@ -4,6 +4,8 @@
  * the type and its units live here rather than being restated per module.
  */
 
+import type { Envelope } from './dataItem.js';
+
 export const METRICS = ['temperature', 'humidity', 'power_draw'] as const;
 
 export type Metric = (typeof METRICS)[number];
@@ -15,14 +17,14 @@ export const METRIC_UNITS: Readonly<Record<Metric, string>> = {
   power_draw: 'W',
 };
 
-export interface Reading {
-  readonly id: string;
+/** A telemetry reading from one device sensor. Extends the shared Envelope. */
+export interface Reading extends Envelope {
+  readonly type: 'telemetry';
   readonly deviceId: string;
   readonly siteId: string;
   readonly metric: Metric;
   readonly value: number;
   readonly unit: string;
-  readonly ts: number;
 }
 
 let sequence = 0;
@@ -54,6 +56,7 @@ export function createReading(input: {
 }): Reading {
   return {
     id: nextReadingId(input.deviceId, input.metric, input.ts),
+    type: 'telemetry',
     deviceId: input.deviceId,
     siteId: input.siteId,
     metric: input.metric,

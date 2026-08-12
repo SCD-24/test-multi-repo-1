@@ -1,0 +1,23 @@
+{
+  "id": "rmspv3ojy",
+  "command": "npx vitest run test/http/streamContract.test.ts test/http/server.test.ts",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/875b85f65f09f24b/33984294-2b2e-4012-a1d7-c109ca0c4321\n\n ✓ test/http/server.test.ts (7 tests) 112ms\n ✓ test/http/streamContract.test.ts (10 tests) 135ms\n\n Test Files  2 passed (2)\n      Tests  17 passed (17)\n   Start at  11:03:28\n   Duration  922ms (transform 149ms, setup 0ms, collect 408ms, tests 248ms, environment 1ms, prepare 177ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/http/server.test.ts (7 tests) 112ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/streamContract.test.ts (10 tests) 135ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-12T09:03:29.806Z"
+}

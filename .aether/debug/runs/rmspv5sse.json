@@ -1,0 +1,63 @@
+{
+  "id": "rmspv5sse",
+  "command": "npm run test:coverage 2>&1 | tail -40",
+  "exitCode": 0,
+  "stdout": "exit 0\n ✓ test/generator/objectGenerator.test.ts (3 tests) 7ms\n ✓ test/generator/emitter.test.ts (4 tests) 16ms\n ✓ test/generator/anomalyInjector.test.ts (6 tests) 11ms\n ✓ test/http/sseHub.test.ts (11 tests) 26ms\n ✓ test/config.test.ts (21 tests) 17ms\n ✓ test/domain/dataItem.test.ts (9 tests) 10ms\n ✓ test/generator/valueSynthesizer.test.ts (7 tests) 17ms\n ✓ test/generator/readingGenerator.test.ts (6 tests) 24ms\n ✓ test/http/streamContract.test.ts (10 tests) 218ms\n ✓ test/http/server.test.ts (7 tests) 178ms\n\n Test Files  15 passed (15)\n      Tests  109 passed (109)\n   Start at  11:05:06\n   Duration  1.37s (transform 771ms, setup 0ms, collect 2.17s, tests 562ms, environment 11ms, prepare 3.38s)\n\n % Coverage report from v8\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |     100 |      100 |     100 |     100 |                   \n src               |     100 |      100 |     100 |     100 |                   \n  config.ts        |     100 |      100 |     100 |     100 |                   \n src/domain        |     100 |      100 |     100 |     100 |                   \n  dataItem.ts      |     100 |      100 |     100 |     100 |                   \n  fleet.ts         |     100 |      100 |     100 |     100 |                   \n  ...atedObject.ts |     100 |      100 |     100 |     100 |                   \n  ...icProfiles.ts |     100 |      100 |     100 |     100 |                   \n  reading.ts       |     100 |      100 |     100 |     100 |                   \n src/generator     |     100 |      100 |     100 |     100 |                   \n  ...lyInjector.ts |     100 |      100 |     100 |     100 |                   \n  ...Controller.ts |     100 |      100 |     100 |     100 |                   \n  emitter.ts       |     100 |      100 |     100 |     100 |                   \n  ...tGenerator.ts |     100 |      100 |     100 |     100 |                   \n  ...gGenerator.ts |     100 |      100 |     100 |     100 |                   \n  ...ynthesizer.ts |     100 |      100 |     100 |     100 |                   \n src/http          |     100 |      100 |     100 |     100 |                   \n  server.ts        |     100 |      100 |     100 |     100 |                   \n  sseHub.ts        |     100 |      100 |     100 |     100 |                   \n-------------------|---------|----------|---------|---------|-------------------",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/generator/objectGenerator.test.ts (3 tests) 7ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/generator/emitter.test.ts (4 tests) 16ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/generator/anomalyInjector.test.ts (6 tests) 11ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/sseHub.test.ts (11 tests) 26ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/config.test.ts (21 tests) 17ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/domain/dataItem.test.ts (9 tests) 10ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/generator/valueSynthesizer.test.ts (7 tests) 17ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/generator/readingGenerator.test.ts (6 tests) 24ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/streamContract.test.ts (10 tests) 218ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/server.test.ts (7 tests) 178ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-12T09:05:08.606Z"
+}

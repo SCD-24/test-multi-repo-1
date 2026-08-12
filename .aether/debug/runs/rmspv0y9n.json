@@ -1,0 +1,18 @@
+{
+  "id": "rmspv0y9n",
+  "command": "npx vitest run test/http/sseHub.test.ts",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/875b85f65f09f24b/33984294-2b2e-4012-a1d7-c109ca0c4321\n\n ✓ test/http/sseHub.test.ts (11 tests) 13ms\n\n Test Files  1 passed (1)\n      Tests  11 passed (11)\n   Start at  11:01:21\n   Duration  582ms (transform 59ms, setup 0ms, collect 57ms, tests 13ms, environment 0ms, prepare 76ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/http/sseHub.test.ts (11 tests) 13ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-12T09:01:22.427Z"
+}

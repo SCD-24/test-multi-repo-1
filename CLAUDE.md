@@ -13,5 +13,5 @@ Generated thin adapter. Canonical documentation lives in `docs/` — follow the 
 
 Not generated, so it survives regeneration of the block above. See
 [README.md](README.md#running-the-full-pipeline) for local commands, the pipeline start order
-(generator `:4001` → analytics API `:4002` → dashboard `:5173`), and per-hop verification;
+(data-generator `:4001` → analytics API `:4002` → dashboard `:5173`), and per-hop verification;
 see [.env.example](.env.example) for configuration.

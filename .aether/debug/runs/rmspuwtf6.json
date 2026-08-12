@@ -1,0 +1,23 @@
+{
+  "id": "rmspuwtf6",
+  "command": "npx vitest run test/domain/reading.test.ts test/domain/generatedObject.test.ts && npm run typecheck",
+  "exitCode": 2,
+  "stdout": "exit 2\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/875b85f65f09f24b/33984294-2b2e-4012-a1d7-c109ca0c4321\n\n ✓ test/domain/reading.test.ts (5 tests) 6ms\n ✓ test/domain/generatedObject.test.ts (5 tests) 5ms\n\n Test Files  2 passed (2)\n      Tests  10 passed (10)\n   Start at  10:58:07\n   Duration  584ms (transform 55ms, setup 0ms, collect 64ms, tests 11ms, environment 1ms, prepare 130ms)\n\n\n> telemetry-generator@1.0.0 typecheck\n> tsc --noEmit\n\ntest/generator/emitter.test.ts(8,3): error TS2741: Property 'type' is missing in type '{ id: string; deviceId: string; siteId: string; metric: \"temperature\"; value: number; unit: string; ts: number; }' but required in type 'Reading'.\ntest/http/sseHub.test.ts(11,7): error TS2741: Property 'type' is missing in type '{ id: string; deviceId: string; siteId: string; metric: \"temperature\"; value: number; unit: string; ts: number; }' but required in type 'Reading'.",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/domain/reading.test.ts (5 tests) 6ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/domain/generatedObject.test.ts (5 tests) 5ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-12T08:58:09.522Z"
+}

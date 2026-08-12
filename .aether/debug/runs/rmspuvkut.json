@@ -1,0 +1,12 @@
+{
+  "id": "rmspuvkut",
+  "command": "npm run typecheck",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n> telemetry-generator@1.0.0 typecheck\n> tsc --noEmit",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-12T08:57:11.765Z"
+}

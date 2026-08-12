@@ -1,11 +1,21 @@
 import express, { type Express, type Request, type Response } from 'express';
+import { isGeneratorType, GENERATOR_TYPES, type GeneratorType } from '../domain/dataItem.js';
 import type { ReadingEmitter } from '../generator/emitter.js';
 import type { SseHub, SseResponse } from './sseHub.js';
 
 export interface AppOptions {
   readonly hub: SseHub;
   readonly emitter: ReadingEmitter;
+  /** Default data type served when a /stream request omits ?type. */
+  readonly defaultType: GeneratorType;
   readonly clock?: () => number;
+}
+
+/** Resolve the ?type query parameter, returning an error string on bad input. */
+function resolveType(raw: unknown, fallback: GeneratorType): GeneratorType | { error: string } {
+  if (raw === undefined || raw === '') return fallback;
+  if (isGeneratorType(raw)) return raw;
+  return { error: `type must be one of: ${GENERATOR_TYPES.join(', ')}` };
 }
 
 /**
@@ -20,8 +30,13 @@ export function createApp(options: AppOptions): Express {
   const app = express();
   app.disable('x-powered-by');
 
-  app.get('/stream', (_req: Request, res: Response) => {
-    options.hub.subscribe(res as unknown as SseResponse);
+  app.get('/stream', (req: Request, res: Response) => {
+    const result = resolveType(req.query['type'], options.defaultType);
+    if (typeof result === 'object' && 'error' in result) {
+      res.status(400).json({ error: result.error });
+      return;
+    }
+    options.hub.subscribe(res as unknown as SseResponse, result);
   });
 
   app.get('/healthz', (_req: Request, res: Response) => {
@@ -31,6 +46,7 @@ export function createApp(options: AppOptions): Express {
       subscribers: options.hub.subscriberCount,
       readingsEmitted: options.emitter.emittedCount,
       emitting: options.emitter.running,
+      generatorType: options.defaultType,
     });
   });
 

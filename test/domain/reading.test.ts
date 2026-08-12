@@ -39,6 +39,7 @@ describe('createReading', () => {
     });
     expect(reading).toEqual({
       id: 'dev-south-2:power_draw:1700000000000:1',
+      type: 'telemetry',
       deviceId: 'dev-south-2',
       siteId: 'site-south',
       metric: 'power_draw',
@@ -46,5 +47,16 @@ describe('createReading', () => {
       unit: 'W',
       ts: 1_700_000_000_000,
     });
+  });
+
+  it('returns type === telemetry', () => {
+    const reading = createReading({
+      deviceId: 'dev-north-1',
+      siteId: 'site-north',
+      metric: 'temperature',
+      value: 22.5,
+      ts: 1_000_000,
+    });
+    expect(reading.type).toBe('telemetry');
   });
 });

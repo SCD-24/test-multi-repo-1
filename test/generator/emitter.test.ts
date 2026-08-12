@@ -1,12 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Reading } from '../../src/domain/reading.js';
-import { READING_EVENT, createEmitter } from '../../src/generator/emitter.js';
+import type { GeneratedObject } from '../../src/domain/generatedObject.js';
+import { READING_EVENT, OBJECT_EVENT, createEmitter } from '../../src/generator/emitter.js';
 import type { ReadingGenerator } from '../../src/generator/readingGenerator.js';
 import { createDropoutController } from '../../src/generator/dropoutController.js';
 
 function fakeReading(index: number): Reading {
   return {
     id: `r-${index}`,
+    type: 'telemetry',
     deviceId: 'dev-north-1',
     siteId: 'site-north',
     metric: 'temperature',
@@ -14,6 +16,10 @@ function fakeReading(index: number): Reading {
     unit: 'C',
     ts: index,
   };
+}
+
+function fakeObject(index: number): GeneratedObject {
+  return { id: `obj-${index}`, type: 'object', ts: index };
 }
 
 function stubGenerator(results: (Reading | undefined)[]): ReadingGenerator {
@@ -58,6 +64,25 @@ describe('emitter', () => {
 
     expect(listener).not.toHaveBeenCalled();
     expect(emitter.emittedCount).toBe(0);
+  });
+
+  it('uses a custom eventName when supplied', () => {
+    const emitter = createEmitter({
+      generator: { tick: () => fakeObject(1) },
+      emitIntervalMs: 500,
+      eventName: OBJECT_EVENT,
+    });
+    const objectListener = vi.fn();
+    const readingListener = vi.fn();
+    emitter.on(OBJECT_EVENT, objectListener);
+    emitter.on(READING_EVENT, readingListener);
+
+    emitter.start();
+    vi.advanceTimersByTime(500);
+    emitter.stop();
+
+    expect(objectListener).toHaveBeenCalledOnce();
+    expect(readingListener).not.toHaveBeenCalled();
   });
 
   it('reports running state and is idempotent on start/stop', () => {

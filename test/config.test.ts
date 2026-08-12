@@ -22,6 +22,7 @@ describe('loadConfig', () => {
       anomalyRate: 0.5,
       dropoutRate: 0,
       port: 8080,
+      generatorType: 'telemetry',
     });
   });
 
@@ -62,6 +63,28 @@ function restore(key: string, value: string | undefined): void {
   if (value === undefined) delete process.env[key];
   else process.env[key] = value;
 }
+
+describe('GENERATOR_TYPE', () => {
+  it('defaults to telemetry when unset', () => {
+    expect(loadConfig({}).generatorType).toBe('telemetry');
+  });
+
+  it('accepts object', () => {
+    expect(loadConfig({ GENERATOR_TYPE: 'object' }).generatorType).toBe('object');
+  });
+
+  it('blank string falls back to the default', () => {
+    expect(loadConfig({ GENERATOR_TYPE: '' }).generatorType).toBe('telemetry');
+  });
+
+  it('rejects Telemetry (wrong case)', () => {
+    expect(() => loadConfig({ GENERATOR_TYPE: 'Telemetry' })).toThrow(ConfigError);
+  });
+
+  it('rejects bogus', () => {
+    expect(() => loadConfig({ GENERATOR_TYPE: 'bogus' })).toThrow(ConfigError);
+  });
+});
 
 describe('config error', () => {
   it('is identifiable by name', () => {
