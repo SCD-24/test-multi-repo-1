@@ -1,0 +1,28 @@
+{
+  "id": "rmspuzg6s",
+  "command": "npx vitest run test/generator/objectGenerator.test.ts test/generator/emitter.test.ts test/config.test.ts",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/875b85f65f09f24b/33984294-2b2e-4012-a1d7-c109ca0c4321\n\n ✓ test/generator/objectGenerator.test.ts (3 tests) 4ms\n ✓ test/generator/emitter.test.ts (4 tests) 9ms\n ✓ test/config.test.ts (21 tests) 9ms\n\n Test Files  3 passed (3)\n      Tests  28 passed (28)\n   Start at  11:00:11\n   Duration  572ms (transform 124ms, setup 0ms, collect 165ms, tests 23ms, environment 1ms, prepare 242ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/generator/objectGenerator.test.ts (3 tests) 4ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/generator/emitter.test.ts (4 tests) 9ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/config.test.ts (21 tests) 9ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-12T09:00:12.340Z"
+}

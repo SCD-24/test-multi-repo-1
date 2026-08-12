@@ -1,11 +1,14 @@
-# Telemetry Generator
+# Data Generator
 
-Synthesizes IoT sensor telemetry for a fixed fleet of 12 devices across 3 sites and fans it out
-live over Server-Sent Events. It is the head of the pipeline: it holds no history and has no
-upstream dependency.
+Synthesizes IoT sensor telemetry for a fixed fleet of 12 devices across 3 sites, and generic
+objects on demand, fanning both out live over Server-Sent Events. It is the head of the pipeline:
+it holds no history and has no upstream dependency.
 
-- `GET /stream` — live SSE feed of Readings (named event `reading`). No backfill on connect; the
-  60-minute window is the Analytics API's job.
+- `GET /stream?type=telemetry|object` — live SSE feed. The `?type` parameter selects the data
+  kind per connection; when omitted the `GENERATOR_TYPE` environment variable is used as the
+  default (which itself defaults to `telemetry`). Telemetry frames use event name `reading`;
+  object frames use event name `object`. No backfill on connect; the 60-minute window is the
+  Analytics API's job.
 - `GET /healthz` — uptime, subscriber count, readings emitted, whether emission is running.
 
 Configuration lives in [.env.example](.env.example). Architecture docs are under
@@ -28,7 +31,7 @@ Each needs its own terminal.
 
 | Order | Service | Repo | Port | Depends on |
 | --- | --- | --- | --- | --- |
-| 1 | Telemetry Generator | `new-test1` | `4001` | — |
+| 1 | Data Generator | `new-test1` | `4001` | — |
 | 2 | Analytics API | `new-test2` | `4002` | generator on `4001` |
 | 3 | Dashboard | `new-test3` | `5173` | Analytics API on `4002` |
 
@@ -61,7 +64,8 @@ Notes on start order and failure modes:
 ### Verifying each hop by hand
 
 ```bash
-curl -N http://localhost:4001/stream | head -20        # raw reading frames
-curl -s http://localhost:4002/healthz                  # "connected": true once ingesting
-curl -s http://localhost:4002/api/kpis                 # "stale": false with live data
+curl -N http://localhost:4001/stream | head -20               # raw telemetry frames
+curl -N 'http://localhost:4001/stream?type=object' | head -20 # raw object frames
+curl -s http://localhost:4002/healthz                         # "connected": true once ingesting
+curl -s http://localhost:4002/api/kpis                        # "stale": false with live data
 ```

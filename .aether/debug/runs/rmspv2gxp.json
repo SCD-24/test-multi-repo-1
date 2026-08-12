@@ -1,0 +1,18 @@
+{
+  "id": "rmspv2gxp",
+  "command": "npx vitest run test/http/server.test.ts",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/875b85f65f09f24b/33984294-2b2e-4012-a1d7-c109ca0c4321\n\n ✓ test/http/server.test.ts (7 tests) 107ms\n\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n   Start at  11:02:32\n   Duration  818ms (transform 86ms, setup 0ms, collect 197ms, tests 107ms, environment 0ms, prepare 66ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/http/server.test.ts (7 tests) 107ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-12T09:02:33.277Z"
+}

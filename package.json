@@ -1,9 +1,9 @@
 {
-  "name": "telemetry-generator",
+  "name": "data-generator",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Synthesizes IoT sensor telemetry for a fixed fleet of 12 devices and streams Readings over SSE.",
+  "description": "Synthesizes data streams over SSE: IoT sensor telemetry for a fixed fleet of 12 devices, or generic objects, selected by type.",
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",

@@ -1,10 +1,12 @@
 /**
- * Environment configuration for the Telemetry Generator.
+ * Environment configuration for the Data Generator.
  *
  * Config is parsed once at startup and validated eagerly: a misconfigured
  * emit interval or rate would otherwise surface much later as silent, wrong
  * telemetry, which is far harder to diagnose than a refusal to boot.
  */
+
+import { GENERATOR_TYPES, isGeneratorType, type GeneratorType } from './domain/dataItem.js';
 
 export interface GeneratorConfig {
   /** Milliseconds between generator ticks (one tick emits at most one Reading). */
@@ -15,6 +17,8 @@ export interface GeneratorConfig {
   readonly dropoutRate: number;
   /** TCP port the HTTP/SSE server listens on. */
   readonly port: number;
+  /** Which kind /stream generates when a request omits ?type. */
+  readonly generatorType: GeneratorType;
 }
 
 /** Raised when the environment cannot produce a valid configuration. */
@@ -30,6 +34,7 @@ export const CONFIG_DEFAULTS: GeneratorConfig = {
   anomalyRate: 0.02,
   dropoutRate: 0.01,
   port: 4001,
+  generatorType: 'telemetry',
 };
 
 type Env = Record<string, string | undefined>;
@@ -68,6 +73,13 @@ function parsePort(env: Env, key: string, fallback: number): number {
   return value;
 }
 
+function parseGeneratorType(env: Env, key: string, fallback: GeneratorType): GeneratorType {
+  const raw = env[key];
+  if (raw === undefined || raw.trim() === '') return fallback;
+  if (isGeneratorType(raw)) return raw;
+  throw new ConfigError(`${key} must be one of ${GENERATOR_TYPES.join(', ')}, got "${raw}"`);
+}
+
 /**
  * Build the configuration from an environment map, applying defaults.
  *
@@ -79,5 +91,6 @@ export function loadConfig(env: Env = process.env): GeneratorConfig {
     anomalyRate: parseRate(env, 'ANOMALY_RATE', CONFIG_DEFAULTS.anomalyRate),
     dropoutRate: parseRate(env, 'DROPOUT_RATE', CONFIG_DEFAULTS.dropoutRate),
     port: parsePort(env, 'PORT', CONFIG_DEFAULTS.port),
+    generatorType: parseGeneratorType(env, 'GENERATOR_TYPE', CONFIG_DEFAULTS.generatorType),
   };
 }

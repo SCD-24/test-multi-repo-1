@@ -1,0 +1,18 @@
+{
+  "id": "rmspuvhrr",
+  "command": "npx vitest run test/domain/dataItem.test.ts",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/875b85f65f09f24b/33984294-2b2e-4012-a1d7-c109ca0c4321\n\n ✓ test/domain/dataItem.test.ts (9 tests) 6ms\n\n Test Files  1 passed (1)\n      Tests  9 passed (9)\n   Start at  10:57:07\n   Duration  578ms (transform 45ms, setup 0ms, collect 34ms, tests 6ms, environment 0ms, prepare 86ms)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/domain/dataItem.test.ts (9 tests) 6ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-12T08:57:07.767Z"
+}

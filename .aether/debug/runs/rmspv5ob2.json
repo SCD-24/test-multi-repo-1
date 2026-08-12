@@ -1,0 +1,88 @@
+{
+  "id": "rmspv5ob2",
+  "command": "npm test",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n> data-generator@1.0.0 test\n> vitest run\n\n\n RUN  v2.1.9 /home/glenn/.aether-ide/worktrees/875b85f65f09f24b/33984294-2b2e-4012-a1d7-c109ca0c4321\n\n ✓ test/domain/fleet.test.ts (5 tests) 7ms\n ✓ test/domain/metricProfiles.test.ts (3 tests) 7ms\n ✓ test/domain/reading.test.ts (5 tests) 9ms\n ✓ test/generator/objectGenerator.test.ts (3 tests) 7ms\n ✓ test/domain/generatedObject.test.ts (5 tests) 7ms\n ✓ test/generator/dropoutController.test.ts (7 tests) 10ms\n ✓ test/domain/dataItem.test.ts (9 tests) 9ms\n ✓ test/config.test.ts (21 tests) 13ms\n ✓ test/generator/emitter.test.ts (4 tests) 16ms\n ✓ test/generator/anomalyInjector.test.ts (6 tests) 9ms\n ✓ test/generator/valueSynthesizer.test.ts (7 tests) 17ms\n ✓ test/http/sseHub.test.ts (11 tests) 33ms\n ✓ test/generator/readingGenerator.test.ts (6 tests) 37ms\n ✓ test/http/server.test.ts (7 tests) 189ms\n ✓ test/http/streamContract.test.ts (10 tests) 206ms\n\n Test Files  15 passed (15)\n      Tests  109 passed (109)\n   Start at  11:05:01\n   Duration  1.33s (transform 1.23s, setup 0ms, collect 2.97s, tests 575ms, environment 6ms, prepare 2.41s)",
+  "stderr": "",
+  "tests": [
+    {
+      "name": "test/domain/fleet.test.ts (5 tests) 7ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/domain/metricProfiles.test.ts (3 tests) 7ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/domain/reading.test.ts (5 tests) 9ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/generator/objectGenerator.test.ts (3 tests) 7ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/domain/generatedObject.test.ts (5 tests) 7ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/generator/dropoutController.test.ts (7 tests) 10ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/domain/dataItem.test.ts (9 tests) 9ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/config.test.ts (21 tests) 13ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/generator/emitter.test.ts (4 tests) 16ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/generator/anomalyInjector.test.ts (6 tests) 9ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/generator/valueSynthesizer.test.ts (7 tests) 17ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/sseHub.test.ts (11 tests) 33ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/generator/readingGenerator.test.ts (6 tests) 37ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/server.test.ts (7 tests) 189ms",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "name": "test/http/streamContract.test.ts (10 tests) 206ms",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-12T09:05:02.798Z"
+}

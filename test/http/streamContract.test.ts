@@ -13,13 +13,14 @@ import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 import { METRIC_UNITS, type Metric, type Reading } from '../../src/domain/reading.js';
-import { READING_EVENT, createEmitter } from '../../src/generator/emitter.js';
+import { OBJECT_EVENT, READING_EVENT, createEmitter } from '../../src/generator/emitter.js';
+import { createObjectGenerator } from '../../src/generator/objectGenerator.js';
 import { createReadingGenerator } from '../../src/generator/readingGenerator.js';
 import { createApp } from '../../src/http/server.js';
 import { createSseHub, type SseHub } from '../../src/http/sseHub.js';
 
 /** Every field a Reading frame is allowed to carry, per the owned contract. */
-const READING_FIELDS = ['id', 'deviceId', 'siteId', 'metric', 'value', 'unit', 'ts'] as const;
+const READING_FIELDS = ['id', 'type', 'deviceId', 'siteId', 'metric', 'value', 'unit', 'ts'] as const;
 
 const openServers: http.Server[] = [];
 const openHubs: SseHub[] = [];
@@ -35,7 +36,7 @@ async function startStack(options: { emitIntervalMs?: number; keepaliveMs?: numb
   const emitter = createEmitter({ generator, emitIntervalMs: options.emitIntervalMs ?? 5 });
   const hub = createSseHub(options.keepaliveMs ?? 60_000);
   emitter.on(READING_EVENT, (reading: Reading) => hub.broadcast(reading));
-  const server = http.createServer(createApp({ hub, emitter })).listen(0);
+  const server = http.createServer(createApp({ hub, emitter, defaultType: 'telemetry' })).listen(0);
   openServers.push(server);
   openHubs.push(hub);
   await new Promise((resolve) => server.once('listening', resolve));
@@ -110,7 +111,7 @@ describe('GET /stream wire format', () => {
     }
   });
 
-  it('carries exactly the seven Reading fields with the unit of its metric', async () => {
+  it('carries exactly the eight Reading fields with the unit of its metric', async () => {
     const { port, emitter } = await startStack();
     emitter.start();
 
@@ -118,6 +119,7 @@ describe('GET /stream wire format', () => {
 
     for (const payload of parseReadings(raw)) {
       expect(Object.keys(payload).sort()).toEqual([...READING_FIELDS].sort());
+      expect(payload.type).toBe('telemetry');
       expect(payload.unit).toBe(METRIC_UNITS[payload.metric as Metric]);
       expect(typeof payload.ts).toBe('number');
       expect(typeof payload.value).toBe('number');
@@ -142,6 +144,82 @@ describe('GET /stream wire format', () => {
     expect(raw).not.toMatch(/^retry:/m);
   });
 });
+
+/** Boot the app with an object generator wired to the hub. */
+async function startObjectStack(options: { emitIntervalMs?: number; keepaliveMs?: number } = {}) {
+  const generator = createObjectGenerator();
+  const emitter = createEmitter({
+    generator,
+    emitIntervalMs: options.emitIntervalMs ?? 5,
+    eventName: OBJECT_EVENT,
+  });
+  const hub = createSseHub(options.keepaliveMs ?? 60_000);
+  emitter.on(OBJECT_EVENT, (item) => hub.broadcast(item));
+  const server = http.createServer(createApp({ hub, emitter, defaultType: 'object' })).listen(0);
+  openServers.push(server);
+  openHubs.push(hub);
+  await new Promise((resolve) => server.once('listening', resolve));
+  return { emitter, port: (server.address() as AddressInfo).port };
+}
+
+/** Count object frames in raw stream text. */
+function countObjectFrames(raw: string): number {
+  return splitFrames(raw).filter((frame) => frame.startsWith('event: object')).length;
+}
+
+describe('GET /stream?type=object wire format', () => {
+  it('frames every object as `event: object` plus exactly one data line', async () => {
+    const { port, emitter } = await startObjectStack();
+    emitter.start();
+
+    const { raw } = await readStream(port, (r) => countObjectFrames(r) >= 2);
+
+    const frames = splitFrames(raw).filter((frame) => frame.startsWith('event: object'));
+    expect(frames.length).toBeGreaterThanOrEqual(2);
+    for (const frame of frames) {
+      expect(frame).toMatch(/^event: object\ndata: \{.*\}$/);
+      expect(frame.split('\n')).toHaveLength(2);
+    }
+  });
+
+  it('payload keys are exactly id, type, ts', async () => {
+    const { port, emitter } = await startObjectStack();
+    emitter.start();
+
+    const { raw } = await readStream(port, (r) => countObjectFrames(r) >= 2);
+
+    for (const payload of parseObjectFrames(raw)) {
+      expect(Object.keys(payload).sort()).toEqual(['id', 'ts', 'type']);
+      expect(payload.type).toBe('object');
+    }
+  });
+
+  it('greets a new subscriber with a bare ": connected" comment frame', async () => {
+    const { port, emitter } = await startObjectStack();
+    emitter.start();
+
+    const { raw } = await readStream(port, (r) => countObjectFrames(r) >= 1);
+
+    expect(raw.startsWith(': connected\n\n')).toBe(true);
+  });
+
+  it('emits no id: or retry: directives', async () => {
+    const { port, emitter } = await startObjectStack();
+    emitter.start();
+
+    const { raw } = await readStream(port, (r) => countObjectFrames(r) >= 2);
+
+    expect(raw).not.toMatch(/^id:/m);
+    expect(raw).not.toMatch(/^retry:/m);
+  });
+});
+
+/** Parse JSON payloads out of every complete object frame in raw text. */
+function parseObjectFrames(raw: string): Array<Record<string, unknown>> {
+  return splitFrames(raw)
+    .filter((frame) => frame.startsWith('event: object'))
+    .map((frame) => JSON.parse(frame.slice(frame.indexOf('\ndata: ') + '\ndata: '.length)));
+}
 
 /** Parse the JSON payload out of every complete reading frame in raw text. */
 function parseReadings(raw: string): Array<Record<string, unknown>> {

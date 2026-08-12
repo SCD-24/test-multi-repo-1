@@ -1,0 +1,12 @@
+{
+  "id": "rmspv5bxa",
+  "command": "npm run typecheck && npm run build",
+  "exitCode": 0,
+  "stdout": "exit 0\n\n> data-generator@1.0.0 typecheck\n> tsc --noEmit\n\n\n> data-generator@1.0.0 build\n> tsc -p tsconfig.json",
+  "stderr": "",
+  "tests": [],
+  "stackFrames": [],
+  "probes": [],
+  "parseError": null,
+  "timestamp": "2026-08-12T09:04:46.750Z"
+}
